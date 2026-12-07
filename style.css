@@ -1,0 +1,50 @@
+/* VOICE: warm, personal, confident — a designer introducing himself, not a résumé.
+   IDEA: a studio pin-board — rounded panels, each project on its own coloured card.
+   PICTURE: real project images inset on brand-tinted cards; tilted portrait.
+   COLOUR and TYPE: soft grey panels on white, ink #16181D, site blue #2A44E8; per-project tints. Space Grotesk 700 + Inter.
+   LAYOUT: floating nav, centred hero, 2+3 card grid, about, big "Let's connect", story-led case study. */
+:root{color-scheme:light;--bg:#FFFFFF;--panel:#F5F5F3;--ink:#16181D;--body:#474B55;--muted:#6B6F78;--line:#E6E6E2;--acc:#2A44E8;
+  --display:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.025em;text-wrap:balance}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(4vw,20px)}
+.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+.nav{position:sticky;top:12px;z-index:10;margin:12px max(2vw,12px) 0;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:18px;box-shadow:0 6px 24px rgba(22,24,29,.07),0 0 0 1px rgba(22,24,29,.05)}
+.nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.links{display:flex;gap:4px 26px;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:0;font:inherit}
+@media(max-width:700px){.menu{display:block}.links{display:none;width:100%;flex-direction:column;gap:0;border-top:1px solid var(--line);padding-top:4px}.links.open{display:flex}.links a{padding:14px 2px}}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* shared bits */
+.panel{background:var(--panel);border-radius:32px;margin:16px max(2vw,12px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.sec{padding-top:clamp(64px,8vw,112px)}
+.sec-title{font-size:clamp(32px,4vw,48px);line-height:1.05}
+.tilt{transform:rotate(3deg);border-radius:18px;box-shadow:0 18px 40px rgba(22,24,29,.18);border:6px solid #fff;background:#fff}
+
+/* connect */
+.connect{text-align:center;padding:clamp(64px,8vw,104px) 20px}
+.connect h2{font-size:clamp(48px,9vw,112px);line-height:1;letter-spacing:-.04em;margin-top:14px}
+.connect .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.connect .mail{margin-top:28px;font-size:15px;color:var(--muted)}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:28px 20px 40px}
+[hidden]{display:none!important}
